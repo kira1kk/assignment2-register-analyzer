@@ -219,8 +219,8 @@ AND, OR and XOR set ZF, SF and PF according to the result and always clear CF an
 1. Go to **Settings → Settings → Build**. Set the mode to **x64** and the assembler to **NASM**.
 2. Open the source file with **File → Open**.
 3. Build with **Build → Build** (Ctrl+F9). Run with F9 or start debugging with F5.
-4. Show the registers and memory windows from the **Debug** menu, and add the variables you want to see.
-5. The comments marked `BP` show where to set breakpoints. The program stops *before* the marked line runs, so you see the effect of the lines above it.
+4. Show the registers and memory windows from the **Debug** menu, and add the variables.
+
  
 **Terminal:**
 ```bash
