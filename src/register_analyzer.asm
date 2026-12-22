@@ -76,6 +76,35 @@ main:
   mov dx, 0x3333
   mov edx, 0x44444444
   
+  ; Addressing modes
+  ; register and immediate addressing
+  mov rax, rbx
+  mov rcx, 100
+  mov rdx, 0x1234
+  
+  ; direct memory addressing
+  mov rax, [numbers]
+  mov [direct_result], rax
+  
+  ; register indirect addressing
+  lea rbx, [numbers]
+  mov rax, [rbx]
+  mov [indirect_result], rax
+  
+  ; based-indexed addressing 
+  mov rcx, 2
+  mov rax, [rbx + rcx*8]
+  mov [indexed_result], rax
+  
+  ; displacement and indexed addressing
+  mov rax, [rbx + 8]
+  mov [second_element], rax
+  mov rax, [rbx + rcx*8 + 8]
+  mov [third_element], rax
+  mov rcx, 2
+  mov rax, [rbx + rcx*8 + 16]
+  mov [fifth_element], rax
+  
   
   pop rbx
   xor eax, eax
