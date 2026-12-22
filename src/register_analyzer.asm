@@ -39,7 +39,44 @@ section .text
 global main
 
 main: 
-  mov rbp, rsp
+  mov  rbp, rsp
+  push rbx
   
+  ; Register operations
+  ;Task 1: register assignment
+  mov rax, [value_a]
+  mov rbx, [value_b]
+  mov rcx, [value_c]
+  xor edx, edx
+  mov al, [byte_data]
+  mov dx, [word_data]
+  
+  ; Task 2: register relationships
+  mov rax, 0x123456789ABCDEF0
+  mov al, 0x55
+  mov ax, 0x1122
+  mov eax, 0xAABBCCDD
+  nop
+  
+  mov rbx, 0x1111222233334444
+  mov bl, 0xAA
+  mov bh, 0xBB
+  mov bx, 0xCCCC
+  mov ebx, 0xDDDDDDDD
+  
+  mov rcx, 0x5555666677778888
+  mov cl, 0xAA
+  mov ch, 0xBB
+  mov cx, 0xCCCC
+  mov ecx, 0xDDDDDDDD
+  
+  mov rdx, 0x9999AAAABBBBCCCC
+  mov dl, 0x11
+  mov dh, 0x22
+  mov dx, 0x3333
+  mov edx, 0x44444444
+  
+  
+  pop rbx
   xor eax, eax
   ret
