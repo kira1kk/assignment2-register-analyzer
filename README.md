@@ -87,16 +87,6 @@ Early in the program, `mov al, [byte_data]` replaces only AL. RAX held 100 (0x64
 ![Screenshot](docs/screenshots/l57.png)
 ![Screenshot](docs/screenshots/l58.png)
 ![Screenshot](docs/screenshots/l59.png)
-![Screenshot](docs/screenshots/l86.png)
-![Screenshot](docs/screenshots/l113.png)
-![Screenshot](docs/screenshots/l122.png)
-![Screenshot](docs/screenshots/l131.png)
-![Screenshot](docs/screenshots/l140.png)
-![Screenshot](docs/screenshots/l144.png)
-![Screenshot](docs/screenshots/l148.png)
-![Screenshot](docs/screenshots/l152.png)
-![Screenshot](docs/screenshots/l154(1).png)
-![Screenshot](docs/screenshots/l154(2).png)
 
  
 ## C. Addressing Modes
@@ -141,7 +131,7 @@ An **operand** is the data an instruction works on. A **register operand** names
  
 **Memory window with `numbers` and the result variables**
  
-![Addressing mode memory](screenshots/03_addressing_memory.png)
+![Screenshot](docs/screenshots/l86.png)
  
 ## D. Processor Flags
  
@@ -177,17 +167,11 @@ The debugger also showed other flags changing (PF for parity, AF for auxiliary c
  
 ### Screenshots
  
-**Flags after 25 - 25**
- 
-![Flags zero](screenshots/04_flags_zero.png)
- 
-**Flags after 3 - 5**
- 
-![Flags carry](screenshots/05_flags_carry.png)
- 
-**Flags after 127 + 1**
- 
-![Flags overflow](screenshots/06_flags_overflow.png)
+
+![Screenshot](docs/screenshots/l113.png)
+![Screenshot](docs/screenshots/l122.png)
+![Screenshot](docs/screenshots/l131.png)
+
  
 ## E. Bitwise Operations
  
@@ -218,9 +202,12 @@ AND, OR and XOR set ZF, SF and PF according to the result and always clear CF an
  
 ### Screenshots
  
-**AL after each operation and result variables in memory**
- 
-![Bitwise results](screenshots/07_bitwise_results.png)
+![Screenshot](docs/screenshots/l140.png)
+![Screenshot](docs/screenshots/l144.png)
+![Screenshot](docs/screenshots/l148.png)
+![Screenshot](docs/screenshots/l152.png)
+![Screenshot](docs/screenshots/l154(1).png)
+![Screenshot](docs/screenshots/l154(2).png)
  
 ## F. How to Compile and Run
  
