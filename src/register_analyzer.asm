@@ -99,6 +99,7 @@ main:
   ; displacement and indexed addressing
   mov rax, [rbx + 8]
   mov [second_element], rax
+  mov rcx, 1
   mov rax, [rbx + rcx*8 + 8]
   mov [third_element], rax
   mov rcx, 2
