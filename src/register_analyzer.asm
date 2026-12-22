@@ -27,7 +27,7 @@ section .bss
   overflow_result   resb 1
   zf_test_flags     resb 4
   borrow_flags      resb 4
-  of_test_flags    resb 4
+  of_test_flags     resb 4
   
   ; bitwise results
   and_result   resb 1
@@ -43,7 +43,7 @@ main:
   push rbx
   
   ; Register operations
-  ;Task 1: register assignment
+  ; task 1: register assignment
   mov rax, [value_a]
   mov rbx, [value_b]
   mov rcx, [value_c]
@@ -51,7 +51,7 @@ main:
   mov al, [byte_data]
   mov dx, [word_data]
   
-  ; Task 2: register relationships
+  ; task 2: register relationships
   mov rax, 0x123456789ABCDEF0
   mov al, 0x55
   mov ax, 0x1122
@@ -107,35 +107,48 @@ main:
   
   ; Processor flags
   ; zero flag
-  mov rax, 25
-  sub rax, 25
+  mov  rax, 25
+  sub  rax, 25
   setz byte [zf_test_flags]
   setc byte [zf_test_flags + 1]
   sets byte [zf_test_flags + 2]
   seto byte [zf_test_flags + 3]
-  mov [sub_zero_result], rax
+  mov  [sub_zero_result], rax
   
   ; carry flag and sign flag
-  mov ax, 3
-  sub ax, 5
+  mov  ax, 3
+  sub  ax, 5
   setz byte [borrow_flags]
   setc byte [borrow_flags + 1]
   sets byte [borrow_flags + 2]
   seto byte [borrow_flags + 3]
-  mov [borrow_result], ax
+  mov  [borrow_result], ax
   
   ; overflow flag
-  mov al, 127
-  add al, 1
+  mov  al, 127
+  add  al, 1
   setz byte [of_test_flags]
   setc byte [of_test_flags + 1]
   sets byte [of_test_flags + 2]
   seto byte [of_test_flags + 3]
-  mov [overflow_result], al
+  mov  [overflow_result], al
   
+  ; Bitwise operations
+  mov al, [bit_a]
+  and al, [bit_b]
+  mov [and_result], al
   
+  mov al, [bit_a]
+  or  al, [bit_b]
+  mov [or_result], al
   
+  mov al, [bit_a]
+  xor al, [bit_b]
+  mov [xor_result], al
   
+  mov al, [bit_a]
+  not al
+  mov [not_result], al
   
   pop rbx
   xor eax, eax
