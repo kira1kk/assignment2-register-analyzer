@@ -27,7 +27,7 @@ section .bss
   overflow_result   resb 1
   zf_test_flags     resb 4
   borrow_flags      resb 4
-  of_tests_flags    resb 4
+  of_test_flags    resb 4
   
   ; bitwise results
   and_result   resb 1
@@ -104,6 +104,37 @@ main:
   mov rcx, 2
   mov rax, [rbx + rcx*8 + 16]
   mov [fifth_element], rax
+  
+  ; Processor flags
+  ; zero flag
+  mov rax, 25
+  sub rax, 25
+  setz byte [zf_test_flags]
+  setc byte [zf_test_flags + 1]
+  sets byte [zf_test_flags + 2]
+  seto byte [zf_test_flags + 3]
+  mov [sub_zero_result], rax
+  
+  ; carry flag and sign flag
+  mov ax, 3
+  sub ax, 5
+  setz byte [borrow_flags]
+  setc byte [borrow_flags + 1]
+  sets byte [borrow_flags + 2]
+  seto byte [borrow_flags + 3]
+  mov [borrow_result], ax
+  
+  ; overflow flag
+  mov al, 127
+  add al, 1
+  setz byte [of_test_flags]
+  setc byte [of_test_flags + 1]
+  sets byte [of_test_flags + 2]
+  seto byte [of_test_flags + 3]
+  mov [overflow_result], al
+  
+  
+  
   
   
   pop rbx
